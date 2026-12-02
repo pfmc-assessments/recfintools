@@ -308,7 +308,7 @@ clean_catch <- function(data,
     narea <- sum(data[, "remove"] %in% "area")
     nyear <- sum(data[, "remove"] %in% "year")
     nstate <- sum(data[, "remove"] %in% "state")
-    ndontuse <- sum(data[, "remove"] %in% "dontUse")
+    ndontUse <- sum(data[, "remove"] %in% "dontUse")
     nclean <- sum(data[, "remove"] %in% "no")
     nremoved <- sum(!data[, "remove"] %in% "no")
 
