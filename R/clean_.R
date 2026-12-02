@@ -265,20 +265,20 @@ clean_catch <- function(data,
   if (type == "hist") {
     narea <- nyear <- nstate <- nclean <- nlength <- nremoved <- clean_vector <- list()
     for (i in 1:length(data)) {
-      narea[i] <- sum(data[, "remove"] %in% "area")
-      nyear[i] <- sum(data[, "remove"] %in% "year")
-      nstate[i] <- sum(data[, "remove"] %in% "state")
-      nlength[i] <- sum(data[, "remove"] %in% "length")
-      nclean[i] <- sum(data[, "remove"] %in% "no")
-      nremoved[i] <- sum(!data[, "remove"] %in% "no")
+      narea[i] <- sum(data[[i]][, "remove"] %in% "area")
+      nyear[i] <- sum(data[[i]][, "remove"] %in% "year")
+      nstate[i] <- sum(data[[i]][, "remove"] %in% "state")
+      nlength[i] <- sum(data[[i]][, "remove"] %in% "length")
+      nclean[i] <- sum(data[[i]][, "remove"] %in% "no")
+      nremoved[i] <- sum(!data[[i]][, "remove"] %in% "no")
 
       if (clean) {
-        clean_vector[i] <- ifelse(
-          data[i][, "remove"] == "no",
+        clean_vector[[i]] <- ifelse(
+          data[[i]][, "remove"] == "no",
           TRUE,
           FALSE
         )
-        data[i] <- data[i][clean_vector[i], ]
+        data[[i]] <- data[[i]][clean_vector[[i]], ]
       }
     }
 
@@ -287,6 +287,8 @@ clean_catch <- function(data,
     nstate <- sapply(nstate, sum)
     nclean <- sapply(nclean, sum)
     nremoved <- sapply(nremoved, sum)
+    
+    hist_names <- paste(names(data), collapse = ", ")
 
     cli::cli_bullets(c(
       " " = "Summary of data processing and cleaning checks:",
@@ -294,7 +296,8 @@ clean_catch <- function(data,
     should inspect these records to make sure that those record should be
     removed from the cleaned data or if the keep arguments should be revised.",
       " " = "The number of records potentially removed for the various reasons
-    below if clean = TRUE are not mutually exclusive.",
+    below if clean = TRUE are not mutually exclusive, and are provided for each
+      state in order of {hist_names}.",
       "!" = "Number of records not in federal waters: {narea}",
       "!" = "Number of records without a year or occuring in overlapping years with
     other data sets: {nyear}",
@@ -304,7 +307,7 @@ clean_catch <- function(data,
     ))
   }
 
-  if (type %in% c("recent", "mrfss")) {
+  if (type %in% c("recfin", "mrfss")) {
     narea <- sum(data[, "remove"] %in% "area")
     nyear <- sum(data[, "remove"] %in% "year")
     nstate <- sum(data[, "remove"] %in% "state")
