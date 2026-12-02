@@ -144,20 +144,40 @@ A summary of each of the sub-functions is provided below.
 
 ```
 #For cleaning catch data for all datasets
-clean_catch()
+
+#Use clean = FALSE to see the data sub-functions suggest should be removed.
+#This option is recommended for exploring the data, but does not produce data
+#ready for use within a stock assessment. For that use clean = TRUE. 
+
+catch_recent <- clean_catch(data = catch_recent, clean = FALSE, verbose = TRUE)
+catch_mrfss <- clean_catch(data = catch_mrfss, clean = FALSE, verbose = TRUE)
+catch_hist <- clean_catch(data = catch_hist, clean = FALSE, verbose = TRUE)
+
+#Use clean = TRUE if you want the records suggested for removal by the 
+#sub-functions to be removed. This option results in data ready for inclusion
+#in a stock assessment, though consideration of the descriptive text when using
+#verbose = TRUE is recommended. 
+
+catch_recent <- clean_catch(data = catch_recent, clean = TRUE, verbose = TRUE)
+catch_mrfss <- clean_catch(data = catch_mrfss, clean = TRUE, verbose = TRUE)
+catch_hist <- clean_catch(data = catch_hist, clean = TRUE, verbose = TRUE)
+
 
 #For cleaning biological data for each dataset.
 
 #Use clean = FALSE to see the data sub-functions suggest should be removed.
 #This option is recommended for exploring the data, but does not produce data
 #ready for use within a stock assessment. For that use clean = TRUE. 
+
 bds_recent_len <- clean_bds(data = bds_recent_len, clean = FALSE, verbose = TRUE)
 bds_recent_age <- clean_bds(data = bds_recent_age, clean = FALSE, verbose = TRUE)
 bds_mrfss <- clean_bds(data = bds_mrfss, clean = FALSE, verbose = TRUE)
 
 #Use clean = TRUE if you want the records suggested for removal by the 
 #sub-functions to be removed. This option results in data ready for inclusion
-#in a stock assessment. 
+#in a stock assessment, though consideration of the descriptive text when using
+#verbose = TRUE is recommended.  
+
 bds_recent_len <- clean_bds(data = bds_recent_len, clean = TRUE, verbose = TRUE)
 bds_recent_age <- clean_bds(data = bds_recent_age, clean = TRUE, verbose = TRUE)
 bds_mrfss <- clean_bds(data = bds_mrfss, clean = TRUE, verbose = TRUE)
