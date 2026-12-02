@@ -287,7 +287,7 @@ clean_catch <- function(data,
     nstate <- sapply(nstate, sum)
     nclean <- sapply(nclean, sum)
     nremoved <- sapply(nremoved, sum)
-    
+
     hist_names <- paste(names(data), collapse = ", ")
 
     cli::cli_bullets(c(
