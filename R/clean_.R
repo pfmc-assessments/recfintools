@@ -175,7 +175,7 @@ clean_catch <- function(data,
     # Rename modes
     data <- getMode(
       data = data,
-      source = c("MODE"),
+      source = c("MODE_FX_NAME"),
       verbose = verbose
     )
 
