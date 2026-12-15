@@ -58,7 +58,7 @@ Install the most recent, stable version of the package from
 github (v0.1.0 for 2027 groundfish stock assessments) using
 
 ```
-remotes::install_github("pfmc-assessments/recfintools@v0.1.0")
+remotes::install_github("pfmc-assessments/recfintools@v0.1.1")
 ```
 
 Instructions below assume that the recfintools library has been loaded using
