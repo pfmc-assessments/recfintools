@@ -151,7 +151,7 @@ clean_catch <- function(data,
       # )
 
 
-      cli::cli_inform("Done cleaning historical catches")
+      cli::cli_inform("Done cleaning {names(data)[i]} historical catches")
     }
   }
 
